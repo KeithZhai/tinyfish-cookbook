@@ -1,0 +1,60 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "url": { "type": "string", "description": "The URL you asked for" },
+            "final_url": {
+                "type": ["string", "null"],
+                "description": "The URL after redirects; null when the URL failed"
+            },
+            "title": { "type": ["string", "null"], "description": "Page title (og:title first, then <title>)" },
+            "description": { "type": ["string", "null"], "description": "Meta description" },
+            "language": { "type": ["string", "null"], "description": "Detected page language, for example en" },
+            "author": { "type": ["string", "null"], "description": "Author from meta tags" },
+            "published_date": { "type": ["string", "null"], "description": "Publication date, if found" },
+            "format": { "type": ["string", "null"], "description": "markdown, html or json" },
+            "text": {
+                "type": ["string", "object", "null"],
+                "description": "Page content in the chosen format; a JSON document tree when format is json"
+            },
+            "links": { "type": "array", "description": "Links on the page (only when Include links is on)" },
+            "image_links": {
+                "type": "array",
+                "description": "Image URLs on the page (only when Include image URLs is on)"
+            },
+            "page_metadata": {
+                "type": "object",
+                "description": "Head metadata (only when Include page metadata is on)"
+            },
+            "error": {
+                "type": ["string", "null"],
+                "description": "null on success; otherwise TinyFish's error code, for example bot_blocked, timeout, page_not_found, login_required"
+            },
+            "error_status": {
+                "type": "integer",
+                "description": "Upstream HTTP status for target_http_error and page_not_found"
+            }
+        },
+        "required": ["url", "error"]
+    },
+    "views": {
+        "overview": {
+            "title": "Pages",
+            "transformation": {
+                "fields": ["url", "final_url", "title", "error", "text"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "URL", "format": "link" },
+                    "final_url": { "label": "Final URL", "format": "link" },
+                    "title": { "label": "Title", "format": "text" },
+                    "error": { "label": "Error", "format": "text" },
+                    "text": { "label": "Text", "format": "text" }
+                }
+            }
+        }
+    }
+}

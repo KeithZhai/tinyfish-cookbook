@@ -1,0 +1,20 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "tinyfish-fetch",
+    "title": "TinyFish Fetch: URL to Markdown for LLMs and AI agents",
+    "description": "URL to Markdown API for LLMs: send up to 10 URLs per request, including pages that need JavaScript, and get clean Markdown, HTML or JSON with title, final URL and per-URL error codes. Uses your TinyFish API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "js-empty"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 512,
+    "inputSchema": "./input_schema.json",
+    "outputSchema": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

@@ -1,0 +1,64 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "TinyFish Fetch input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "URLs",
+            "type": "array",
+            "description": "Pages to read, one per line (http or https). The Actor sends them to TinyFish in requests of up to 10 URLs.",
+            "editor": "stringList",
+            "prefill": ["https://en.wikipedia.org/wiki/Markdown", "https://en.wikipedia.org/wiki/Large_language_model"]
+        },
+        "tinyfishApiKey": {
+            "title": "TinyFish API key",
+            "type": "string",
+            "description": "Your TinyFish API key. It is stored encrypted and sent only to the TinyFish Fetch API in the X-API-Key header.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "format": {
+            "title": "Output format",
+            "type": "string",
+            "description": "Format of the text field: Markdown (best for LLMs), semantic HTML, or a JSON document tree.",
+            "editor": "select",
+            "enum": ["markdown", "html", "json"],
+            "enumTitles": ["Markdown", "HTML", "JSON document tree"],
+            "default": "markdown"
+        },
+        "links": {
+            "title": "Include links",
+            "type": "boolean",
+            "description": "Add every <a href> URL on the page, as absolute URLs, in a links field.",
+            "default": false
+        },
+        "imageLinks": {
+            "title": "Include image URLs",
+            "type": "boolean",
+            "description": "Add every <img src> URL on the page, as absolute URLs, in an image_links field.",
+            "default": false
+        },
+        "pageMetadata": {
+            "title": "Include page metadata",
+            "type": "boolean",
+            "description": "Add the page's <head> metadata (canonical URL, Open Graph, Twitter card, article tags and more) in a page_metadata field.",
+            "default": false
+        },
+        "ttl": {
+            "title": "Cache freshness (seconds)",
+            "type": "integer",
+            "description": "Leave empty to accept any cached copy. 0 asks for a live fetch. A positive number accepts cached copies younger than that many seconds.",
+            "minimum": 0,
+            "sectionCaption": "Advanced"
+        },
+        "perUrlTimeoutMs": {
+            "title": "Per-URL timeout (ms)",
+            "type": "integer",
+            "description": "Time budget for each URL, 1 to 110000 ms. A URL that runs over comes back with the error code timeout while the rest of the request continues.",
+            "minimum": 1,
+            "maximum": 110000
+        }
+    },
+    "required": ["urls", "tinyfishApiKey"]
+}
