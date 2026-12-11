@@ -114,7 +114,7 @@ With the Apify API client for JavaScript:
 import { ApifyClient } from 'apify-client';
 
 const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
-const run = await client.actor('keithZ/tinyfish-fetch').call({
+const run = await client.actor('keithz/tinyfish-fetch').call({
     urls: ['https://en.wikipedia.org/wiki/Markdown'],
     tinyfishApiKey: process.env.TINYFISH_API_KEY,
 });
